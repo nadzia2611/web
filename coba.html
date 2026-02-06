@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pribadi - [Nama Anda]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 Z" /></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .initials-circle {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4a90e2, #2a5298);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            font-weight: 300;
+        }
+        
+        .divider {
+            width: 80px;
+            height: 4px;
+            background-color: #4a90e2;
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 50px 0;
+            gap: 40px;
+        }
+        
+        .left-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .right-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(42, 82, 152, 0.1);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f0fe;
+            display: inline-block;
+        }
+        
+        h3 {
+            color: #2a5298;
+            margin-bottom: 15px;
+        }
+        
+        /* About Section */
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        /* Video Section */
+        .video-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 30px;
+        }
+        
+        .video-title {
+            font-size: 1.8rem;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .video-subtitle {
+            color: #4a90e2;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .video-description {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(30, 60, 114, 0.15);
+            border: 5px solid white;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Interests */
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .interest-item {
+            background-color: #e8f0fe;
+            color: #1e3c72;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 1px solid #d0e0ff;
+        }
+        
+        .interest-item:hover {
+            background-color: #2a5298;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(42, 82, 152, 0.2);
+        }
+        
+        .interest-item i {
+            margin-right: 8px;
+        }
+        
+        /* Contact */
+        .contact-list {
+            list-style: none;
+        }
+        
+        .contact-list li {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .contact-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-list i {
+            width: 40px;
+            height: 40px;
+            background-color: #e8f0fe;
+            color: #2a5298;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(42, 82, 152, 0.2);
+        }
+        
+        .social-link:hover {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 15px rgba(42, 82, 152, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .copyright {
+            margin-top: 25px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            color: #c2d6ff;
+        }
+        
+        .youtube-cta {
+            display: inline-block;
+            background: linear-gradient(to right, #FF0000, #CC0000);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+        }
+        
+        .youtube-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+        }
+        
+        .youtube-cta i {
+            margin-right: 10px;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #2a5298;
+            padding: 20px;
+            border-left: 4px solid #4a90e2;
+            background-color: #f5f9ff;
+            border-radius: 0 10px 10px 0;
+            margin: 25px 0;
+            font-size: 1.1rem;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+                margin: 30px 0;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .video-title {
+                font-size: 1.5rem;
+            }
+            
+            .initials-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="initials-circle">NA</div>
+                <h1>Nama Anda</h1>
+                <div class="divider"></div>
+                <p class="tagline">Pelajar | Penggemar Konten Inspiratif | Pencari Pengetahuan Baru</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Video Favorit Section -->
+    <section class="video-section">
+        <div class="container">
+            <h2 class="video-title">Video Inspirasi Favorit Saya</h2>
+            <p class="video-subtitle">Sebuah konten yang selalu memotivasi saya</p>
+            <p class="video-description">
+                Video ini adalah salah satu konten favorit saya di YouTube yang sering saya tonton ulang. 
+                Pesan-pesan di dalamnya mengingatkan saya tentang pentingnya perseverance dan kreativitas dalam menghadapi tantangan sehari-hari.
+                Saya ingin membagikannya karena saya yakin video ini juga dapat menginspirasi orang lain.
+            </p>
+            
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/rWmD4YlpPVU" 
+                            title="Video YouTube Favorit" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <a href="https://www.youtube.com/watch?v=rWmD4YlpPVU" target="_blank" class="youtube-cta">
+                <i class="fab fa-youtube"></i> Tonton di YouTube
+            </a>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- About Me -->
+                <div class="card">
+                    <h2>Tentang Saya</h2>
+                    <div class="about-text">
+                        <p>Saya adalah seorang individu yang penuh rasa ingin tahu dan selalu bersemangat untuk mempelajari hal-hal baru. Latar belakang pendidikan saya di bidang teknologi tidak menghalangi saya untuk mengeksplorasi berbagai bidang lain seperti seni, filsafat, dan konten kreatif.</p>
+                        
+                        <div class="quote">
+                            "Belajar bukanlah tentang seberapa banyak yang kamu tahu, tetapi seberapa banyak kamu mau terus mencari tahu."
+                            <div class="quote-author">- Filosofi Pribadi</div>
+                        </div>
+                        
+                        <p>Di waktu senggang, saya sering menghabiskan waktu untuk menonton konten edukatif dan inspiratif di platform seperti YouTube. Saya percaya bahwa setiap orang memiliki pelajaran berharga untuk dibagikan, dan melalui media digital kita dapat saling menginspirasi.</p>
+                    </div>
+                </div>
+                
+                <!-- Hobbies & Interests -->
+                <div class="card">
+                    <h2>Hobi & Minat</h2>
+                    <div class="interests">
+                        <div class="interest-item">
+                            <i class="fas fa-film"></i> Film & Dokumenter
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-headphones"></i> Musik Indie
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-book-open"></i> Membaca Buku
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-laptop-code"></i> Teknologi Terkini
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-utensils"></i> Eksplorasi Kuliner
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-hiking"></i> Aktivitas Outdoor
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-pen-nib"></i> Menulis Kreatif
+                        </div>
+                        <div class="interest-item">
+                            <i class="fas fa-globe-asia"></i> Budaya Dunia
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Why This Video -->
+                <div class="card">
+                    <h2>Mengapa Video Ini Bermakna?</h2>
+                    <p>Ada beberapa alasan mengapa video ini memiliki tempat khusus bagi saya:</p>
+                    <ul style="padding-left: 20px; margin-top: 15px; color: #555;">
+                        <li style="margin-bottom: 12px; padding-left: 10px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #2a5298; position: absolute; left: -10px; top: 5px;"></i>
+                            <span style="margin-left: 15px;">Memberikan sudut pandang segar tentang problem solving</span>
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 10px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #2a5298; position: absolute; left: -10px; top: 5px;"></i>
+                            <span style="margin-left: 15px;">Penyajian visual yang kreatif dan engaging</span>
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 10px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #2a5298; position: absolute; left: -10px; top: 5px;"></i>
+                            <span style="margin-left: 15px;">Pesan universal yang relevan untuk berbagai kalangan</span>
+                        </li>
+                        <li style="margin-bottom: 12px; padding-left: 10px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #2a5298; position: absolute; left: -10px; top: 5px;"></i>
+                            <span style="margin-left: 15px;">Menggabungkan edukasi dengan hiburan secara seimbang</span>
+                        </li>
+                        <li style="padding-left: 10px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #2a5298; position: absolute; left: -10px; top: 5px;"></i>
+                            <span style="margin-left: 15px;">Selalu berhasil membangkitkan motivasi saya</span>
+                        </li>
+                    </ul>
+                    <p style="margin-top: 20px; color: #555;">Video semacam ini mengingatkan saya bahwa terkadang, solusi untuk masalah kompleks justru datang dari pendekatan yang sederhana namun kreatif.</p>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="card">
+                    <h2>Informasi Kontak</h2>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-envelope"></i> 
+                            <div>
+                                <strong>Email</strong><br>
+                                nad@mail.com
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i> 
+                            <div>
+                                <strong>Telepon</strong><br>
+                                +62 813 3459 0394
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i> 
+                            <div>
+                                <strong>Lokasi</strong><br>
+                                Kota Malang, Indonesia
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-university"></i> 
+                            <div>
+                                <strong>Pendidikan</strong><br>
+                                SMK TELKOM MALANG, Rekayasa Perangkat Lunak
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3 style="color: white; margin-bottom: 15px;">Terima Kasih Telah Berkunjung</h3>
+                <p style="color: #c2d6ff; max-width: 700px; margin: 0 auto 20px;">
+                    Website sederhana ini adalah representasi digital dari minat dan inspirasi saya. 
+                    Saya berharap Anda menemukan sesuatu yang berharga dari konten yang saya bagikan.
+                </p>
+                <p style="color: #a8c4ff; font-style: italic; margin-bottom: 25px;">
+                    "Inspirasi bisa datang dari mana saja, yang penting kita terbuka untuk menerimanya."
+                </p>
+                
+                <div class="copyright">
+                    <p>© 2023 Website Pribadi. Dibuat dengan HTML & CSS. Tema warna biru dipilih karena melambangkan ketenangan dan kedalaman.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animasi sederhana untuk interest items
+        document.addEventListener('DOMContentLoaded', function() {
+            const interestItems = document.querySelectorAll('.interest-item');
+            const cards = document.querySelectorAll('.card');
+            
+            // Animasi untuk interest items dengan delay bertahap
+            interestItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+            
+            // Efek untuk cards saat scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Efek hover untuk video container
+            const videoContainer = document.querySelector('.video-container');
+            if(videoContainer) {
+                videoContainer.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                videoContainer.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+            
+            // Animasi untuk lingkaran inisial
+            const initialsCircle = document.querySelector('.initials-circle');
+            if(initialsCircle) {
+                setTimeout(() => {
+                    initialsCircle.style.transform = 'scale(1.1)';
+                    initialsCircle.style.transition = 'transform 0.5s ease';
+                    
+                    setTimeout(() => {
+                        initialsCircle.style.transform = 'scale(1)';
+                    }, 500);
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
